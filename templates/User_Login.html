@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <title>LIVER DISEASE DETECTION USING SOCIAL SPIDER OPTIMIZATION AND RANDOM FOREST CLASSIFIER</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="../static/style.css"/>
+    <script language="javascript">
+        function checkFields(f1) {
+            if(f1.t1.value.length === 0) {
+                alert("Please Enter username");
+                f1.t1.focus();
+                return false;
+            }
+            if(f1.t2.value.length === 0) {
+                alert("Please Enter password");
+                f1.t2.focus();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div id="wrapper">
+        <div id="header">
+            <div id="logo">
+                <h3><font size="5" color="white">LIVER DISEASE DETECTION USING SOCIAL SPIDER OPTIMIZATION AND RANDOM FOREST CLASSIFIER</font></h3>
+            </div>
+            <div id="slogan">
+                <!-- Slogan section -->
+            </div>
+        </div>
+        
+        <div id="menu">
+            <ul>
+                <li class="active"><a href="index">Home</a></li>
+                <li><a href="User_Login">User Login</a></li>
+                <li><a href="User_Signup">New User Signup</a></li>
+            </ul>
+        </div>
+        
+        <div id="backgroud-section">
+            <div class="overlay"></div>
+            <center>
+                <form name="f1" action="/UserLogin" method="post" OnSubmit="return checkFields(this);">
+                    <h2><b>User Login</b></h2>
+                    
+                    <font size="4" color="red"><center>{{ error }}</center></font>
+                    
+                    <table align="center" width="40%">
+                        <tr>
+                            <td><font size="4" color="black"><b>User name</b></font></td>
+                            <td><input type="text" name="t1" style="font-family: Comic Sans MS; font-size: 1.2em; color: #333;" size="30"/></td>
+                        </tr>
+                        <tr>
+                            <td><font size="4" color="black"><b>Password</b></font></td>
+                            <td><input type="password" name="t2" style="font-family: Comic Sans MS; font-size: 1.2em; color: #333;" size="30"/></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td><input type="submit" value="Login" style="font-size: 1.2em; background-color: #209D9D; color: #fff; border: none; padding: 10px 20px; border-radius: 5px;"/></td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

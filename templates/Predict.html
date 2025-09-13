@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="description" content="AI-Powered COVID-19 Detection" />
+<meta name="keywords" content="COVID-19, AI, Flask, Prediction" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"/>
+<script language="javascript">
+    function checkFields(f1) {
+        if(f1.t1.value.length==0) {
+            alert("Please Enter ID");
+            f1.t1.focus();
+            return false;
+        }
+        if(f1.t4.value.length==0) {
+            alert("Please Enter Age");
+            f1.t4.focus();
+            return false;
+        }
+        return true;
+    }
+</script>
+<style>
+    /* Ensure body allows scrolling */
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+    }
+
+    #wrapper {
+        min-height: 100vh;
+        padding-bottom: 50px; /* Space for scrolling */
+    }
+
+    #header {
+        background: #209D9D;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+
+    #menu {
+        text-align: center;
+        margin: 15px 0;
+    }
+
+    #menu ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    #menu ul li {
+        display: inline;
+        margin-right: 20px;
+    }
+
+    /* Keep the original colors for Home and Logout links */
+    #menu ul li a {
+        text-decoration: none;
+        font-size: 1.2em;
+        color: black; /* Keeping original color */
+    }
+
+    table {
+        width: 60%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    table td, table th {
+        padding: 10px;
+        text-align: center;
+    }
+
+    table td input, table td select {
+        font-family: Comic Sans MS;
+        font-size: 1.2em;
+        color: #333;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    table td input[type="submit"] {
+        font-size: 1.2em;
+        background-color: #209D9D;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    center {
+        display: block;
+        text-align: center;
+        padding-bottom: 50px;
+    }
+
+    /* Ensure uploaded image is displayed properly */
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+</style>
+</head>
+<body>
+<div id="wrapper">
+    <div id="header">
+        <div id="logo">
+            <h3>LIVER DISEASE DETECTION USING SOCIAL SPIDER OPTIMIZATION AND RANDOM FOREST CLASSIFIER</h3>
+        </div>
+    </div>
+    
+    <div id="menu">
+        <ul>
+            <li class="active"><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}">Logout</a></li>
+        </ul>
+    </div>
+
+    <center>
+        <h2>Select an Image for Disease Prediction</h2>
+        <form action="{{ url_for('PredictAction') }}" method="post" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required/>
+            <br/><br/>
+            <input type="submit" value="Predict"/>
+        </form>
+
+        {% if image_data %}
+            <h3>Selected Image:</h3>
+            <img src="data:image/png;base64,{{ image_data }}" width="300" alt="Uploaded Image"/>
+            <br/><br/>
+            <font size="6" color="red"><b>Disease Predicted: {{ error }}</b></font>
+        {% endif %}
+    </center>
+</div>
+</body>
+</html>

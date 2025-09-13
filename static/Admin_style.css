@@ -1,0 +1,270 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Include padding and border in element dimensions */
+}
+
+a {
+    text-decoration: underline;
+    color: #0F8C8C;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+body {
+    font-size: 11.5pt;
+    color: #5C5B5B;
+    line-height: 1.75em;
+    background: #E0DCDC url(images/img01.gif) repeat-x top left;
+    min-height: 100vh; /* Ensure the body takes full height */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Allow vertical scrolling */
+}
+
+body, input {
+    font-family: Georgia, serif;
+}
+
+strong {
+    color: #2C2B2B;
+}
+
+h1, h2, h3, h4 {
+    font-weight: normal;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 2.25em;
+}
+
+h2, h3, h4 {
+    color: #2C2B2B;
+    margin-bottom: 1em;
+}
+
+h3 {
+    font-size: 1.75em;
+}
+
+h4 {
+    font-size: 1.5em;
+}
+
+img.alignleft {
+    margin: 5px 20px 20px 0;
+    float: left;
+}
+
+img.aligntop {
+    margin: 5px 0 20px 0;
+}
+
+img.pic {
+    padding: 5px;
+    border: solid 1px #D4D4D4;
+}
+
+p {
+    margin-bottom: 1.5em;
+}
+
+ul {
+    margin-bottom: 1.5em;
+}
+
+ul h4 {
+    margin-bottom: 0.35em;
+}
+
+.box {
+    overflow: auto;
+    margin-bottom: 1em;
+}
+
+.date {
+    background: #6E6E6E;
+    padding: 5px 6px;
+    margin: 0 6px 0 0;
+    color: #FFFFFF;
+    font-size: 0.8em;
+    border-radius: 2px;
+}
+
+#content {
+    width: calc(100% - 30px); /* Adjust width to be responsive */
+    padding: 0;
+}
+
+#content-box1, #content-box2 {
+    width: calc(50% - 20px); /* Adjust width to be responsive */
+    float: left;
+    margin: 0 10px; /* Add margin for spacing */
+}
+
+#header {
+    height: 15vh; /* Use viewport height */
+    position: relative;
+    background: #6E6E6E url(images/img03.jpg) top left no-repeat;
+    padding: 0 45px; /* Adjusted padding for alignment */
+    color: #FFFFFF;
+    width: 100%;
+    border: solid 1px #7E7E7E;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Vertically center content */
+    justify-content: center; /* Horizontally center content */
+    text-align: center; /* Center text */
+}
+
+#logo {
+    display: flex;
+    align-items: center; /* Vertically center logo */
+    justify-content: center; /* Horizontally center logo */
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#logo h3 {
+    font-size: 1.75em;
+    color: #FFFFFF;
+}
+
+#slogan {
+    height: 100%;
+    padding: 5px 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+#menu {
+    padding: 0;
+    position: relative;
+    background: #209D9D url(images/img02.gif) repeat-x top left;
+    margin: 0;
+    height: 8vh; /* Use viewport height */
+    line-height: 60px;
+    width: 100%;
+    border-top: solid 1px #5AD7D7;
+    text-shadow: 0 1px 1px #007D7D;
+    display: flex;
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Center items vertically */
+}
+
+#menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Display list items in a row */
+    width: 100%;
+    justify-content: space-around; /* Evenly space menu items */
+}
+
+#menu ul li {
+    padding: 0 20px;
+}
+
+#menu a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 1.25em;
+    letter-spacing: -1px;
+}
+
+#page {
+    padding: 45px;
+    position: relative;
+    width: calc(100% - 90px); /* Adjust width to be responsive */
+    margin: 0;
+    flex: 1; /* Allow the page content to expand and fill remaining space */
+    min-height: calc(100vh - 23vh); /* Ensure minimum height to fit within viewport height */
+}
+
+#page .section-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+#page .section-list li {
+    clear: both;
+    padding: 30px 0;
+}
+
+#page ul {
+    list-style: none;
+}
+
+#page ul li {
+    border-top: solid 1px #D4D4D4;
+    padding: 15px 0;
+}
+
+#page ul li.first {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* Ensure the section fits the viewport height */
+#backgroud-section {
+    position: relative;
+    min-height: calc(100vh - 23vh); /* Adjust the height to account for header and menu sections */
+    background: url('../static/background.jpg') no-repeat center center; /* Adjust path as needed */
+    background-size: cover; /* Ensure the image covers the section */
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat; /* Prevent tiling */
+    width: 100%;
+    display: flex; /* Center content vertically */
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+}
+#backgroud-section .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5); /* Semi-transparent white overlay */
+    z-index: 1; /* Ensure the overlay is on top of the background image */
+}
+
+#backgroud-section > * {
+    position: relative;
+    z-index: 2; /* Ensure content is above the overlay */
+}
+
+#wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    background: #FFFFFF;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure the table cells have enough space to fit content */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td, table th {
+    white-space: nowrap; /* Prevent text from wrapping */
+    padding: 10px; /* Add some padding for better spacing */
+}
+
+/* Optional: Adjust specific cell styles if needed */
+table td {
+    font-size: 1.2em; /* Ensure font size is appropriate */
+}
